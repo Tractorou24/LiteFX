@@ -1,3 +1,4 @@
 *.h
 !containers.h
 !litefx.h
+!core.h
