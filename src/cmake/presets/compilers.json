@@ -9,15 +9,19 @@
       "hidden": true,
       "inherits": "windows",
       "environment": {
-        "CXX": "cl"
+        "CXX": "cl",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     },
     {
       "name": "gcc",
       "hidden": true,
       "inherits": "linux",
+      "environment": {
+        "CXX": "g++"
+      },
       "cacheVariables": {
-        "CMAKE_CXX_COMPILER": "g++"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     },
     {

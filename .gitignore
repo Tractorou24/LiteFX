@@ -361,5 +361,8 @@ out/
 # CMake user presets
 CMakeUserPresets.json
 
+# CMake compilation database
+compile_commands.json
+
 # Doxygen XML output
 docs/xml/*
