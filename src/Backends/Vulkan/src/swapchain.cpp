@@ -253,7 +253,8 @@ public:
 
 		// Queue an image acquisition request, then wait for the fence and reset it for the next iteration. Note how this is similar to the DirectX behavior, where the swap call blocks until the 
 		// image is acquired and ready.
-		raiseIfFailed(::vkAcquireNextImageKHR(device->handle(), m_handle, UINT64_MAX, VK_NULL_HANDLE, m_waitForImage, &m_currentImage), "Unable to swap front buffer. Make sure that all previously acquired images are actually presented before acquiring another image.");
+		if (auto result = ::vkAcquireNextImageKHR(device->handle(), m_handle, UINT64_MAX, VK_NULL_HANDLE, m_waitForImage, &m_currentImage); result != VK_SUBOPTIMAL_KHR)
+			raiseIfFailed(result, "Unable to swap front buffer. Make sure that all previously acquired images are actually presented before acquiring another image.");
 		raiseIfFailed(::vkWaitForFences(device->handle(), 1, &m_waitForImage, VK_TRUE, UINT64_MAX), "Unable to wait for image acquisition.");
 		raiseIfFailed(::vkResetFences(device->handle(), 1, &m_waitForImage), "Unable to reset image acquisition fence.");
 
@@ -313,7 +314,9 @@ public:
 			.pResults = nullptr
 		};
 
-		raiseIfFailed(::vkQueuePresentKHR(m_presentQueue->handle(), &presentInfo), "Unable to present swap chain.");
+		// VK_SUBOPTIMAL_KHR is a success code: the image was presented, but the surface no longer matches exactly (common on Wayland).
+		if (auto result = ::vkQueuePresentKHR(m_presentQueue->handle(), &presentInfo); result != VK_SUBOPTIMAL_KHR)
+			raiseIfFailed(result, "Unable to present swap chain.");
 	}
 
 	const VkQueryPool& currentTimestampQueryPool()
