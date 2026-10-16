@@ -243,7 +243,7 @@ public:
 		this->initialize(*device, format, renderArea, buffers, vsync);
 	}
 
-	UInt32 swapBackBuffer()
+	UInt32 swapBackBuffer(const VulkanSwapChain& swapChain)
 	{
 		// Check if the device is still valid.
 		auto device = m_device.lock();
@@ -253,7 +253,21 @@ public:
 
 		// Queue an image acquisition request, then wait for the fence and reset it for the next iteration. Note how this is similar to the DirectX behavior, where the swap call blocks until the 
 		// image is acquired and ready.
-		if (auto result = ::vkAcquireNextImageKHR(device->handle(), m_handle, UINT64_MAX, VK_NULL_HANDLE, m_waitForImage, &m_currentImage); result != VK_SUBOPTIMAL_KHR)
+		auto result = ::vkAcquireNextImageKHR(device->handle(), m_handle, UINT64_MAX, VK_NULL_HANDLE, m_waitForImage, &m_currentImage);
+		if (result == VK_ERROR_OUT_OF_DATE_KHR) [[unlikely]]
+		{
+			// The surface changed (e.g. resized) before the application reacted. Recreate the swap chain with its current parameters and retry.
+			// The values passsed by ref are copied, as reset clears them.
+			// We do not retry more than once to avoid potential infinite loops
+			device->wait();
+			const auto renderArea = m_renderArea;
+			this->reset(m_format, renderArea, m_buffers, m_vsync); // We can't call swapChain.reset() as it is mutable and swapBackBuffer() is const.
+			swapChain.reseted(&swapChain, { m_format, renderArea, m_buffers, m_vsync });
+			result = ::vkAcquireNextImageKHR(device->handle(), m_handle, UINT64_MAX, VK_NULL_HANDLE, m_waitForImage, &m_currentImage);
+		}
+
+		// VK_SUBOPTIMAL_KHR is a success code.
+		if (result != VK_SUBOPTIMAL_KHR)
 			raiseIfFailed(result, "Unable to swap front buffer. Make sure that all previously acquired images are actually presented before acquiring another image.");
 		raiseIfFailed(::vkWaitForFences(device->handle(), 1, &m_waitForImage, VK_TRUE, UINT64_MAX), "Unable to wait for image acquisition.");
 		raiseIfFailed(::vkResetFences(device->handle(), 1, &m_waitForImage), "Unable to reset image acquisition fence.");
@@ -888,7 +902,7 @@ public:
 		m_timestamps.resize(timingEvents.size());
 	}
 
-	UInt32 swapBackBuffer()
+	UInt32 swapBackBuffer(const VulkanSwapChain& /*swapChain*/)
 	{
 		// NOLINTBEGIN(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
 		// Check if the device is still valid.
@@ -1216,7 +1230,7 @@ void VulkanSwapChain::reset(Format surfaceFormat, const Size2d& renderArea, UInt
 
 UInt32 VulkanSwapChain::swapBackBuffer() const
 {
-	auto backBuffer = m_impl->swapBackBuffer();
+	auto backBuffer = m_impl->swapBackBuffer(*this);
 	this->swapped(this, BackBufferSwapEventArgs { backBuffer });
 	return backBuffer;
 }
