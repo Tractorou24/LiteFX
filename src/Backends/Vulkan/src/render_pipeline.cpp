@@ -374,7 +374,7 @@ public:
 		auto& bindings = m_inputAttachmentBindings[interfacePointer];
 
 		// Initialize the descriptor set bindings.
-		auto range = descriptorSets | std::views::transform([this](UInt32 set) { return std::move(m_layout->descriptorSet(set).allocate()); });
+		auto range = descriptorSets | std::views::transform([this](UInt32 set) { return m_layout->descriptorSet(set).allocate(); });
 		bindings.append_range(std::move(range));
 
 		// Listen to frame buffer events and update the bindings or remove the sets (on release).
