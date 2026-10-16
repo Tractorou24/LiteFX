@@ -24,6 +24,11 @@
     "spirv-reflect",
     "vulkan-memory-allocator",
     {
+      "name": "vulkan-loader",
+      "platform": "linux",
+      "features": [ "xcb", "xlib", "wayland" ]
+    },
+    {
       "name": "directxmath",
       "platform": "windows"
     },
