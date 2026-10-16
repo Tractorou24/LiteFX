@@ -30,7 +30,7 @@
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/../out/build/${presetName}",
       "installDir": "${sourceDir}/../out/install/${presetName}",
-      "toolchainFile": "${sourceDir}/Modules/vcpkg/scripts/buildsystems/vcpkg.cmake",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
       "cacheVariables": {
         "LITEFX_BUILD_DIRECTX_12_BACKEND": "OFF",
         "LITEFX_BUILD_WITH_DIRECTX_MATH": "OFF",

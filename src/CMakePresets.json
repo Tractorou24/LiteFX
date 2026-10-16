@@ -300,6 +300,15 @@
       }
     },
     {
+      "name": "windows-clang-x64-documentation",
+      "inherits": "windows-clang-x64-release",
+      "cacheVariables": {
+        "LITEFX_BUILD_DOCUMENTATION": "ON",
+        "LITEFX_BUILD_EXAMPLES": "OFF",
+        "LITEFX_BUILD_TESTS": "OFF"
+      }
+    },
+    {
       "name": "linux-gcc-x64-debug",
       "inherits": [
         "linux",
