@@ -36,7 +36,7 @@ public:
         Array<UInt32> emptySets;
 
         if (!descriptorLayouts.empty())
-            emptySets.append_range(std::views::iota(0u, m_descriptorSetLayouts.front()->space()));
+            emptySets.append_range(std::views::iota(0u, descriptorLayouts.front()->space()));
 
         for (Tuple<UInt32, UInt32> spaces : descriptorLayouts |
             std::views::transform([](const auto& layout) { return layout->space(); }) | 
