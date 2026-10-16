@@ -36,13 +36,7 @@ public:
         Array<UInt32> emptySets;
 
         if (!descriptorLayouts.empty())
-        {
-            auto range = std::views::iota(0u, m_descriptorSetLayouts.front()->space());
-#ifdef __cpp_lib_containers_ranges
-            emptySets.append_range(std::move(range));
-#else
-            emptySets.insert(emptySets.end(), range.cbegin(), range.cend());
-        }
+            emptySets.append_range(std::views::iota(0u, m_descriptorSetLayouts.front()->space()));
 
         for (Tuple<UInt32, UInt32> spaces : descriptorLayouts |
             std::views::transform([](const auto& layout) { return layout->space(); }) | 
@@ -54,12 +48,7 @@ public:
                 throw InvalidArgumentException("descriptorSetLayouts", "Two layouts defined for the same descriptor set {}. Each descriptor set must use it's own space.", a);
 
             // Fill space until we reached the last descriptor set.
-            auto range = std::views::iota(a + 1, b);
-#ifdef __cpp_lib_containers_ranges
-            emptySets.append_range(std::move(range));
-#else
-            emptySets.insert(emptySets.end(), range.cbegin(), range.cend());
-#endif
+            emptySets.append_range(std::views::iota(a + 1, b));
         }
 
         // Add empty sets.

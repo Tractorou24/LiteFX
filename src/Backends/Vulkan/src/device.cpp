@@ -69,14 +69,8 @@ private:
             auto low = std::views::repeat(static_cast<Float>(QueuePriority::Normal) / 100.0f) | std::views::take(chunkSize + remainder);
 
             m_queuePriorities.push_back(1.0f);
-
-#ifdef __cpp_lib_containers_ranges
             m_queuePriorities.append_range(high);
             m_queuePriorities.append_range(low);
-#else
-            m_queuePriorities.insert(m_queuePriorities.end(), high.cbegin(), high.cend());
-            m_queuePriorities.insert(m_queuePriorities.end(), low.cbegin(), low.cend());
-#endif
         }
         QueueFamily(QueueFamily&& _other) noexcept = default;
         QueueFamily(const QueueFamily& _other) = delete;
