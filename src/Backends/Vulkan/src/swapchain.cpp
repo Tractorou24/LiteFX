@@ -314,8 +314,8 @@ public:
 			.pResults = nullptr
 		};
 
-		// VK_SUBOPTIMAL_KHR is a success code: the image was presented, but the surface no longer matches exactly (common on Wayland).
-		if (auto result = ::vkQueuePresentKHR(m_presentQueue->handle(), &presentInfo); result != VK_SUBOPTIMAL_KHR)
+		// VK_SUBOPTIMAL_KHR is a success code. On VK_ERROR_OUT_OF_DATE_KHR (surface resized) the frame is dropped; the application is expected to reset the swap chain on its resize event.
+		if (auto result = ::vkQueuePresentKHR(m_presentQueue->handle(), &presentInfo); result != VK_SUBOPTIMAL_KHR && result != VK_ERROR_OUT_OF_DATE_KHR)
 			raiseIfFailed(result, "Unable to present swap chain.");
 	}
 
