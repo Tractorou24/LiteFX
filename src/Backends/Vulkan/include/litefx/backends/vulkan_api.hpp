@@ -289,7 +289,7 @@ namespace LiteFX::Rendering::Backends {
         /// @param args The arguments passed to the error message format string.
         template <typename ...TArgs>
         explicit VulkanPlatformException(VkResult result, StringView format, TArgs&&... args) :
-            VulkanPlatformException(result, std::format(format, std::forward<TArgs>(args)...)) { }
+            VulkanPlatformException(result, std::vformat(format, std::make_format_args(args...))) { }
 
         VulkanPlatformException(VulkanPlatformException&&) noexcept = default;
         VulkanPlatformException(const VulkanPlatformException&) = default;
