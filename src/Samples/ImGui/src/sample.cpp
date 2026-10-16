@@ -269,7 +269,24 @@ void SampleApp::onInit()
         m_scissor = makeShared<Scissor>(RectF(0.f, 0.f, static_cast<Float>(width), static_cast<Float>(height)));
 
         auto adapter = m_adapterId.has_value() ? backend->findAdapter(m_adapterId) : backend->findAdapter(GpuPreference::Performance);
+#ifdef GLFW_EXPOSE_NATIVE_WIN32
         auto surface = backend->createSurface(::glfwGetWin32Window(window));
+#elifdef GLFW_EXPOSE_VULKAN_API
+        auto surface = backend->createSurface([&](const typename TBackend::handle_type& instance)
+                                                 {
+                                                     typename TBackend::surface_type::handle_type vk_surface = nullptr;
+                                                     const auto result = glfwCreateWindowSurface(instance, window, nullptr, &vk_surface);
+                                                     if (result != VK_SUCCESS)
+                                                     {
+                                                        const char* description = nullptr;
+                                                        glfwGetError(&description);
+                                                        throw VulkanPlatformException(result, "Unable to create window surface '{}'.", description != nullptr ? description : "unknown error");
+                                                     }
+                                                     return vk_surface;
+                                                 });
+#else
+        UniquePtr<typename TBackend::surface_type> surface = nullptr; // No supported surface platform detected.
+#endif
 
         // Create the device.
         auto device = std::addressof(backend->createDevice("Default", *adapter, std::move(surface), Format::B8G8R8A8_UNORM, m_viewport->getRectangle().extent(), backBuffers, false));

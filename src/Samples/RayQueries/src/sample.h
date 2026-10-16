@@ -4,8 +4,12 @@
 #include <litefx/litefx.h>
 #include <litefx/graphics.hpp>
 
-#if LITEFX_OS_WINDOWS
+#ifdef LITEFX_OS_WINDOWS
 #  define GLFW_EXPOSE_NATIVE_WIN32
+#elifdef LITEFX_BUILD_VULKAN_BACKEND
+#  define GLFW_EXPOSE_VULKAN_API
+#else 
+#  pragma message ("Ray Queries Sample: No supported surface platform detected.")
 #endif
 
 #include <GLFW/glfw3.h>

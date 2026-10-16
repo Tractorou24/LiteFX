@@ -6,6 +6,8 @@
 
 #ifdef LITEFX_OS_WINDOWS
 #  define GLFW_EXPOSE_NATIVE_WIN32
+#elifdef LITEFX_BUILD_VULKAN_BACKEND
+#  define GLFW_EXPOSE_VULKAN_API
 #else 
 #  pragma message ("Defragmentation Sample: No supported surface platform detected.")
 #endif
