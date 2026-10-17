@@ -28,20 +28,26 @@ ELSEIF(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_COMPILER_FRONTEND_VA
     # For clang-cl we need a different warning level, as `/W4` is mapped to `/Wall` which then gets mapped to `-Weverything`, which warns about C++98 compatibility and other obscure flavors irrelevant to modern C++.
     ADD_COMPILE_OPTIONS(-W4 -Wno-missing-field-initializers $<$<CONFIG:Release,RelWithDebInfo>:-Werror> $<$<CONFIG:Debug,RelWithDebInfo>:/Zi> $<$<CONFIG:Debug,RelWithDebInfo>:/JMC> /EHsc)
 ELSEIF(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    # Be more pedantic with warnings and treat them as errors for release builds.
+    # Explicitly disable the following warnings:
+    # - Wunknown-pragmas: Warns when an unknown pragma is encountered. (usually when disabling other compilers warnings)
+    ADD_COMPILE_OPTIONS(-Wall -Wpedantic -Wno-unknown-pragmas $<$<CONFIG:Release,RelWithDebInfo>:-Werror>)
+
     IF (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
         IF(CMAKE_CXX_COMPILER_VERSION VERSION_LESS "14.2")
             MESSAGE(FATAL_ERROR "The minimum required GCC version is 14.2, but only ${CMAKE_CXX_COMPILER_VERSION} has been found.")
         ENDIF(CMAKE_CXX_COMPILER_VERSION VERSION_LESS "14.2")
     
-        MESSAGE(STATUS "GCC ${CMAKE_CXX_COMPILER_VERSION} has been found, but note that Linux support is currently experimental. Compilation may fail if GCC has no been compiled with -lstdc++exp set.")
+        MESSAGE(STATUS "GCC ${CMAKE_CXX_COMPILER_VERSION} has been found, but note that Linux support is currently experimental.")
+        # Explicitly disable the following warnings:
+        # - Wvirtual-move-assign: Warns when a class with a default move constructor or move assignment operator when a virtual base class has it defined.
+        ADD_COMPILE_OPTIONS(-Wno-virtual-move-assign -Wno-unknown-pragmas)
+    ELSEIF (CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+        # Explicitly disable the following warnings:
+        # - Wextra-semi: Warns about extra semicolons in the code.
+        # - Wgnu-zero-variadic-macro-arguments: Warns about `, ##__VA_ARGS__` in the logging macros. Can be removed once they use `__VA_OPT__`.
+        ADD_COMPILE_OPTIONS(-Wno-gnu-zero-variadic-macro-arguments -Wno-extra-semi )
     ENDIF (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-
-
-    # Be more pedantic with warnings and treat them as errors for release builds.
-    # Explicitly disable the following warnings:
-    # - Wextra-semi: Complains a lot about code in `generator.hpp`. Can be disabled after VS 17.13 release.
-    # - Wlanguage-extension-token: Complains about usage of `IID_PPV_ARGS()`.
-    ADD_COMPILE_OPTIONS(-Wall -Wpedantic -Wno-extra-semi -Wno-language-extension-token -Wno-unknown-pragmas -Wno-gnu-zero-variadic-macro-arguments $<$<CONFIG:Release,RelWithDebInfo>:-Werror>)
 ENDIF(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
 
 # For debug builds, append the "d" suffix.

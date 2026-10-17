@@ -50,10 +50,10 @@ SET_TARGET_PROPERTIES(${PROJECT_NAME} PROPERTIES
 # Setup target include directories.
 TARGET_INCLUDE_DIRECTORIES(${PROJECT_NAME} PRIVATE "src/")
 
-# Link experimental libraries until <stacktrace> support is fully implemented by GCC.
-IF(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+# Link experimental libraries until <stacktrace> support is fully implemented by libstdc++.
+IF(LINUX)
     TARGET_LINK_LIBRARIES(${PROJECT_NAME} PUBLIC -lstdc++exp)
-ENDIF(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+ENDIF(LINUX)
 
 # Setup installer.
 INSTALL(TARGETS ${PROJECT_NAME} EXPORT LiteFX FILE_SET HEADERS)
