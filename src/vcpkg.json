@@ -14,10 +14,19 @@
     {
       "name": "spdlog",
       "default-features": false,
-      "features": [ "tz-offset" ]
+      "features": [
+        "tz-offset"
+      ]
     },
     "cli11",
     "glfw3",
+    {
+      "name": "glfw3",
+      "platform": "linux",
+      "features": [
+        "wayland"
+      ]
+    },
     "glm",
     "stb",
     "vulkan",
@@ -26,7 +35,11 @@
     {
       "name": "vulkan-loader",
       "platform": "linux",
-      "features": [ "xcb", "xlib", "wayland" ]
+      "features": [
+        "xcb",
+        "xlib",
+        "wayland"
+      ]
     },
     {
       "name": "directxmath",
@@ -57,7 +70,9 @@
     "pix-support": {
       "description": "Adds support for PIX runtime in the DirectX 12 backend.",
       "supports": "windows & x64",
-      "dependencies": [ "winpixevent" ]
+      "dependencies": [
+        "winpixevent"
+      ]
     },
     "imgui": {
       "description": "Adds a dependency to DearImGui, that is only used in the samples though.",
@@ -65,7 +80,11 @@
       "dependencies": [
         {
           "name": "imgui",
-          "features": [ "dx12-binding", "vulkan-binding", "glfw-binding" ]
+          "features": [
+            "dx12-binding",
+            "vulkan-binding",
+            "glfw-binding"
+          ]
         }
       ]
     }
