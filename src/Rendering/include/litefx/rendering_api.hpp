@@ -1812,6 +1812,60 @@ namespace LiteFX::Rendering {
     };
 #pragma warning(pop)
 
+    /// @brief Stores information about a buffer resource allocation.
+    ///
+    /// @see @ref ResourceAllocationInfo::BufferInfo
+    struct BufferAllocationInfo
+    {
+        /// @brief Stores the buffer type.
+        BufferType Type{ BufferType::Uniform };
+
+        /// @brief Stores the size of a single element within the buffer.
+        size_t ElementSize{ 0u };
+
+        /// @brief Stores the number of elements in the buffer.
+        UInt32 Elements{ 1u };
+
+        /// @brief Stores the resource heap on which to allocate the resource.
+        ResourceHeap Heap{ ResourceHeap::Dynamic };
+
+        /// @brief The layout of a vertex buffer.
+        ///
+        /// If @ref Type is @ref BufferType::Vertex, setting this property creates a @ref IVertexBuffer, otherwise a usual @ref IBuffer is created. If @ref Type is not @ref BufferType::Vertex, this property is
+        /// ignored.
+        SharedPtr<const IVertexBufferLayout> VertexBufferLayout{ nullptr };
+
+        /// @brief The layout of a index buffer.
+        ///
+        /// If @ref Type is @ref BufferType::Index, setting this property creates a @ref IIndexBuffer, otherwise a usual @ref IBuffer is created. If @ref Type is not @ref BufferType::Index, this property is
+        /// ignored.
+        SharedPtr<const IIndexBufferLayout> IndexBufferLayout{ nullptr };
+    };
+
+    /// @brief Stores information about an image resource allocation.
+    ///
+    /// @see @ref ResourceAllocationInfo::ImageInfo
+    struct ImageAllocationInfo
+    {
+        /// @brief Stores the desired format of the image.
+        Rendering::Format Format{ Rendering::Format::R8G8B8A8_SRGB };
+
+        /// @brief Stores the dimensions of the image.
+        ImageDimensions Dimensions{ ImageDimensions::DIM_2 };
+
+        /// @brief Stores the size of the image.
+        Size3d Size{ };
+
+        /// @brief Stores the number of mip-map levels in the image.
+        UInt32 Levels{ 1u };
+
+        /// @brief Stores the number of layers in the image.
+        UInt32 Layers{ 1u };
+
+        /// @brief Stores the number of multi-samples in the image.
+        MultiSamplingLevel Samples{ MultiSamplingLevel::x1 };
+    };
+
     /// @brief Contains the parameters for a resource allocation.
     ///
     /// @see @ref IGraphicsFactory
@@ -1819,54 +1873,10 @@ namespace LiteFX::Rendering {
     struct LITEFX_RENDERING_API ResourceAllocationInfo final {
     public:
         /// @brief Stores information about a buffer resource allocation.
-        struct BufferInfo 
-        {
-            /// @brief Stores the buffer type.
-            BufferType Type{ BufferType::Uniform };
-
-            /// @brief Stores the size of a single element within the buffer.
-            size_t ElementSize{ 0u };
-
-            /// @brief Stores the number of elements in the buffer.
-            UInt32 Elements{ 1u };
-            
-            /// @brief Stores the resource heap on which to allocate the resource.
-            ResourceHeap Heap{ ResourceHeap::Dynamic };
-
-            /// @brief The layout of a vertex buffer.
-            ///
-            /// If @ref Type is @ref BufferType::Vertex, setting this property creates a @ref IVertexBuffer, otherwise a usual @ref IBuffer is created. If @ref Type is not @ref BufferType::Vertex, this property is
-            /// ignored.
-            SharedPtr<const IVertexBufferLayout> VertexBufferLayout{ nullptr };
-
-            /// @brief The layout of a index buffer.
-            ///
-            /// If @ref Type is @ref BufferType::Index, setting this property creates a @ref IIndexBuffer, otherwise a usual @ref IBuffer is created. If @ref Type is not @ref BufferType::Index, this property is
-            /// ignored.
-            SharedPtr<const IIndexBufferLayout> IndexBufferLayout{ nullptr };
-        };
+        using BufferInfo = BufferAllocationInfo;
 
         /// @brief Stores information about an image resource allocation.
-        struct ImageInfo 
-        {
-            /// @brief Stores the desired format of the image.
-            Rendering::Format Format{ Format::R8G8B8A8_SRGB };
-
-            /// @brief Stores the dimensions of the image.
-            ImageDimensions Dimensions{ ImageDimensions::DIM_2 };
-
-            /// @brief Stores the size of the image.
-            Size3d Size{ };
-
-            /// @brief Stores the number of mip-map levels in the image.
-            UInt32 Levels{ 1u };
-
-            /// @brief Stores the number of layers in the image.
-            UInt32 Layers{ 1u };
-
-            /// @brief Stores the number of multi-samples in the image.
-            MultiSamplingLevel Samples{ MultiSamplingLevel::x1 };
-        };
+        using ImageInfo = ImageAllocationInfo;
 
     public:
         /// @brief Stores the buffer or image info associated with the allocation info.
