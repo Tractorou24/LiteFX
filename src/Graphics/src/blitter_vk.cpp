@@ -91,6 +91,6 @@ void Blitter<VulkanBackend>::generateMipMaps(IVulkanImage& image, VulkanCommandB
 // Export definition.
 // ------------------------------------------------------------------------------------------------
 
-template class LITEFX_GRAPHICS_API LiteFX::Graphics::Blitter<Backends::VulkanBackend>;
+template class LiteFX::Graphics::Blitter<Backends::VulkanBackend>;
 
 #endif // LITEFX_BUILD_VULKAN_BACKEND
