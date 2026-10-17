@@ -34,9 +34,9 @@ ELSEIF(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL 
     ADD_COMPILE_OPTIONS(-Wall -Wpedantic -Wno-unknown-pragmas $<$<CONFIG:Release,RelWithDebInfo>:-Werror>)
 
     IF (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-        IF(CMAKE_CXX_COMPILER_VERSION VERSION_LESS "14.2")
-            MESSAGE(FATAL_ERROR "The minimum required GCC version is 14.2, but only ${CMAKE_CXX_COMPILER_VERSION} has been found.")
-        ENDIF(CMAKE_CXX_COMPILER_VERSION VERSION_LESS "14.2")
+        IF(CMAKE_CXX_COMPILER_VERSION VERSION_LESS "16")
+            MESSAGE(FATAL_ERROR "The minimum required GCC version is 16, but only ${CMAKE_CXX_COMPILER_VERSION} has been found.")
+        ENDIF(CMAKE_CXX_COMPILER_VERSION VERSION_LESS "16")
     
         MESSAGE(STATUS "GCC ${CMAKE_CXX_COMPILER_VERSION} has been found, but note that Linux support is currently experimental.")
         # Explicitly disable the following warnings:
