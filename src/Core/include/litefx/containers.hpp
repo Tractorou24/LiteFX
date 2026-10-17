@@ -550,7 +550,9 @@ namespace LiteFX {
 
 	public:
 		/// @brief Creates an enumerable over an empty range.
-		inline Enumerable() :
+		///
+		/// This constructor is not available for move-only element types, as the empty range cannot yield copies of its elements.
+		inline Enumerable() requires std::is_copy_constructible_v<T> :
 			Enumerable(std::array<T, 0> { })
 		{ }
 
